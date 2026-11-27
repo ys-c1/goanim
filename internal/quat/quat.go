@@ -57,6 +57,27 @@ func Slerp(a, b Q, t float64) Q {
 	}.Normalize()
 }
 
+// Conj 返回共轭四元数。
+func (q Q) Conj() Q { return Q{q.W, -q.X, -q.Y, -q.Z} }
+
+// Mul 哈密顿积。
+func Mul(a, b Q) Q {
+	return Q{
+		W: a.W*b.W - a.X*b.X - a.Y*b.Y - a.Z*b.Z,
+		X: a.W*b.X + a.X*b.W + a.Y*b.Z - a.Z*b.Y,
+		Y: a.W*b.Y - a.X*b.Z + a.Y*b.W + a.Z*b.X,
+		Z: a.W*b.Z + a.X*b.Y - a.Y*b.X + a.Z*b.W,
+	}
+}
+
+// Rotate 用单位四元数旋转向量 v。
+func (q Q) Rotate(v [3]float64) [3]float64 {
+	// v' = q v q*
+	p := Q{W: 0, X: v[0], Y: v[1], Z: v[2]}
+	r := Mul(Mul(q, p), q.Conj())
+	return [3]float64{r.X, r.Y, r.Z}
+}
+
 // Angle 两个四元数夹角（弧度），取短弧，用 atan2 形式避免接近零时的精度损失。
 func Angle(a, b Q) float64 {
 	dw, dx := a.W-b.W, a.X-b.X
