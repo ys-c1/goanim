@@ -57,7 +57,16 @@ func Slerp(a, b Q, t float64) Q {
 	}.Normalize()
 }
 
-// Angle 两个四元数夹角（弧度），取短弧，用 atan2 形式避免接近零时的精度损失。
+// AxisAngle 按单位轴 (x,y,z) 与转角（弧度）构造单位四元数。
+func AxisAngle(x, y, z float64, angle float64) Q {
+	h := angle / 2
+	s := math.Sin(h)
+	return Q{W: math.Cos(h), X: x * s, Y: y * s, Z: z * s}.Normalize()
+}
+
+// Angle 两个四元数夹角（弧度），取短弧。
+// 单位四元数的测地距离为 2*acos(|a·b|)；用半角 h=atan2(||a-b||,||a+b||)=acos(|a·b|)/2
+// 表达后即 4*atan2(||a-b||,||a+b||)，atan2 形式可避免接近零时的精度损失。
 func Angle(a, b Q) float64 {
 	dw, dx := a.W-b.W, a.X-b.X
 	dy, dz := a.Y-b.Y, a.Z-b.Z
@@ -65,5 +74,5 @@ func Angle(a, b Q) float64 {
 	sy, sz := a.Y+b.Y, a.Z+b.Z
 	diff := math.Sqrt(dw*dw + dx*dx + dy*dy + dz*dz)
 	sum := math.Sqrt(sw*sw + sx*sx + sy*sy + sz*sz)
-	return 2 * math.Atan2(diff, sum)
+	return 4 * math.Atan2(diff, sum)
 }

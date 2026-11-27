@@ -9,7 +9,8 @@ func TestSlerpShortArc(t *testing.T) {
 	a := Identity()
 	b := Q{W: -1, X: -0.3}.Normalize()
 	mid := Slerp(a, b, 0.5)
-	if Angle(a, mid) > math.Pi/2 {
+	// 短弧全长约 0.584 rad，中点到起点约一半，应远小于直角。
+	if Angle(a, mid) > math.Pi/4 {
 		t.Fatal("未选短弧")
 	}
 }
