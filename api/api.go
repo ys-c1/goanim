@@ -8,6 +8,8 @@ import (
 	"goanim/internal/clip"
 	"goanim/internal/ik"
 	"goanim/internal/model"
+	"goanim/internal/quat"
+	"goanim/internal/sign"
 )
 
 // 类型与错误的对外别名。
@@ -79,3 +81,15 @@ func Blend(poses []Pose, weights []float64, opt Options) (Pose, error) {
 func IKSolve(upper, lower, target float64) (float64, error) {
 	return ik.TwoBone(upper, lower, target)
 }
+
+// SignChoice 是符号选择结果。
+type SignChoice = sign.Choice
+
+// SignGreedy 逐帧独立选四元数代表（每帧取 w>=0），不参考相邻帧。
+func SignGreedy(keys []quat.Q) SignChoice { return sign.Greedy(keys) }
+
+// SignOptimal 按相邻关系递推，求总转角最小的符号序列。
+func SignOptimal(keys []quat.Q) SignChoice { return sign.Optimal(keys) }
+
+// SignPropagate 沿链传播符号，作为递推最优解的独立对照。
+func SignPropagate(keys []quat.Q) SignChoice { return sign.Propagate(keys) }

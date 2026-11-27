@@ -57,7 +57,8 @@ func Slerp(a, b Q, t float64) Q {
 	}.Normalize()
 }
 
-// Angle 两个四元数夹角（弧度），取短弧，用 atan2 形式避免接近零时的精度损失。
+// Angle 两个四元数表示的姿态之间的夹角（弧度），取短弧，值域 [0, π]。
+// 若想区分 q 与 -q，请用 RawTurn。
 func Angle(a, b Q) float64 {
 	dw, dx := a.W-b.W, a.X-b.X
 	dy, dz := a.Y-b.Y, a.Z-b.Z

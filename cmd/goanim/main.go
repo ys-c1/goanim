@@ -10,8 +10,12 @@ import (
 )
 
 func main() {
+	if len(os.Args) >= 2 && os.Args[1] == "signs" {
+		runSigns()
+		return
+	}
 	if len(os.Args) < 2 || os.Args[1] != "sample" {
-		fmt.Fprintln(os.Stderr, "usage: goanim sample --t 0.5 --bones 4")
+		fmt.Fprintln(os.Stderr, "usage: goanim sample --t 0.5 --bones 4\n       goanim signs")
 		os.Exit(2)
 	}
 	fs := flag.NewFlagSet("sample", flag.ContinueOnError)
