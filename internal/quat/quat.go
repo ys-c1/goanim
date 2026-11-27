@@ -23,6 +23,74 @@ func (q Q) Normalize() Q {
 // Neg 取反，用于选短弧。
 func (q Q) Neg() Q { return Q{-q.W, -q.X, -q.Y, -q.Z} }
 
+// Conj 共轭；对单位四元数即逆。
+func (q Q) Conj() Q { return Q{W: q.W, X: -q.X, Y: -q.Y, Z: -q.Z} }
+
+// Mul Hamilton 积 q*r：先作用 r 再作用 q，与旋转矩阵复合顺序一致。
+func (q Q) Mul(r Q) Q {
+	return Q{
+		W: q.W*r.W - q.X*r.X - q.Y*r.Y - q.Z*r.Z,
+		X: q.W*r.X + q.X*r.W + q.Y*r.Z - q.Z*r.Y,
+		Y: q.W*r.Y - q.X*r.Z + q.Y*r.W + q.Z*r.X,
+		Z: q.W*r.Z + q.X*r.Y - q.Y*r.X + q.Z*r.W,
+	}
+}
+
+// FromAxisAngle 由轴（自动归一）与弧度构造四元数；零轴返回单位四元数。
+func FromAxisAngle(axis [3]float64, rad float64) Q {
+	n := math.Sqrt(axis[0]*axis[0] + axis[1]*axis[1] + axis[2]*axis[2])
+	if n == 0 {
+		return Identity()
+	}
+	s := math.Sin(rad / 2)
+	return Q{
+		W: math.Cos(rad / 2),
+		X: axis[0] / n * s,
+		Y: axis[1] / n * s,
+		Z: axis[2] / n * s,
+	}
+}
+
+// Exp 从 log 向量（半角·轴）构造旋转，与 Log 互逆。
+func Exp(v Q) Q {
+	half := math.Sqrt(v.X*v.X + v.Y*v.Y + v.Z*v.Z)
+	if half == 0 {
+		return Identity()
+	}
+	return FromAxisAngle([3]float64{v.X, v.Y, v.Z}, 2*half)
+}
+
+// Log 取单位元连通分支上的 log：选短弧（W<0 先取反），W≈1 用小角度 asin，
+// W≈-1 处仍保留精确旋转轴。返回 (半角·轴, 整角)。
+func Log(q Q) (Q, float64) {
+	q = q.Normalize()
+	if q.W < 0 {
+		q = q.Neg()
+	}
+	v := Q{X: q.X, Y: q.Y, Z: q.Z}
+	sv := math.Sqrt(v.X*v.X + v.Y*v.Y + v.Z*v.Z)
+	if sv == 0 {
+		return Q{}, 0
+	}
+	var ang float64
+	if q.W > 0.9999995 {
+		ang = 2 * math.Asin(sv)
+	} else {
+		ang = 2 * math.Atan2(sv, q.W)
+	}
+	s := ang / 2 / sv
+	return Q{X: v.X * s, Y: v.Y * s, Z: v.Z * s}, ang
+}
+
+// Pow 沿单位元连通分支求 q^t = exp(t·log q)；t=0 精确返回单位元。
+func Pow(q Q, t float64) Q {
+	if t == 0 {
+		return Identity()
+	}
+	v, _ := Log(q)
+	return Exp(Q{X: t * v.X, Y: t * v.Y, Z: t * v.Z})
+}
+
 // Dot 点积。
 func (a Q) Dot(b Q) float64 { return a.W*b.W + a.X*b.X + a.Y*b.Y + a.Z*b.Z }
 

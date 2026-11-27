@@ -7,6 +7,7 @@ import (
 	"goanim/internal/blend"
 	"goanim/internal/clip"
 	"goanim/internal/ik"
+	"goanim/internal/layer"
 	"goanim/internal/model"
 )
 
@@ -79,3 +80,12 @@ func Blend(poses []Pose, weights []float64, opt Options) (Pose, error) {
 func IKSolve(upper, lower, target float64) (float64, error) {
 	return ik.TwoBone(upper, lower, target)
 }
+
+// LayerDelta 求叠加层相对参考帧的偏移，D = ref⁻¹ ⊗ layer。
+func LayerDelta(ref, lay Pose) (Pose, error) { return layer.Delta(ref, lay) }
+
+// LayerApply 把偏移以权重 w 叠加到基础位姿上，out = base ⊗ D^w。
+func LayerApply(base, delta Pose, w float64) (Pose, error) { return layer.Apply(base, delta, w) }
+
+// LayerDeviationDeg 逐关节姿态夹角，单位度。
+func LayerDeviationDeg(actual, ref Pose) []float64 { return layer.DeviationDeg(actual, ref) }
