@@ -14,3 +14,13 @@
 make test
 go run ./cmd/goanim sample --t 0.5 --bones 4
 ```
+
+## 快照插值误差评测
+
+用等间隔快照 + slerp 代替原曲线的姿态误差评测：误差界 `e ≤ h²M/16`（测地角距离），
+反解最大间隔 `h_max = √(16ε/M)`。报告见 [`eval/REPORT.md`](eval/REPORT.md)。
+
+```
+go run ./cmd/eval-snapshot          # 三组间隔对照、二阶导差分、超差标注
+python3 -I eval/python/crosscheck.py  # 独立 Python 交叉验证
+```
