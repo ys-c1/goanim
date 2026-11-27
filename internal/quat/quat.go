@@ -57,6 +57,29 @@ func Slerp(a, b Q, t float64) Q {
 	}.Normalize()
 }
 
+// Mul 四元数乘法，a*b 表示先施加 b 再施加 a。
+func Mul(a, b Q) Q {
+	return Q{
+		W: a.W*b.W - a.X*b.X - a.Y*b.Y - a.Z*b.Z,
+		X: a.W*b.X + a.X*b.W + a.Y*b.Z - a.Z*b.Y,
+		Y: a.W*b.Y - a.X*b.Z + a.Y*b.W + a.Z*b.X,
+		Z: a.W*b.Z + a.X*b.Y - a.Y*b.X + a.Z*b.W,
+	}
+}
+
+// Rotate 用单位四元数旋转向量，v' = q v q*。
+func (q Q) Rotate(v [3]float64) [3]float64 {
+	// t = 2 q_vec × v
+	tx := 2 * (q.Y*v[2] - q.Z*v[1])
+	ty := 2 * (q.Z*v[0] - q.X*v[2])
+	tz := 2 * (q.X*v[1] - q.Y*v[0])
+	return [3]float64{
+		v[0] + q.W*tx + q.Y*tz - q.Z*ty,
+		v[1] + q.W*ty + q.Z*tx - q.X*tz,
+		v[2] + q.W*tz + q.X*ty - q.Y*tx,
+	}
+}
+
 // Angle 两个四元数夹角（弧度），取短弧，用 atan2 形式避免接近零时的精度损失。
 func Angle(a, b Q) float64 {
 	dw, dx := a.W-b.W, a.X-b.X
