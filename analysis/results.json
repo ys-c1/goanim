@@ -1,0 +1,231 @@
+{
+  "coarse_15deg": {
+    "A_浅蹲": {
+      "total_nodes": 432,
+      "axis_nodes": {
+        "alpha": 3,
+        "beta": 3,
+        "gamma": 4,
+        "delta": 2,
+        "eps": 3,
+        "h": 2
+      },
+      "pass_C1_pelvis": 432,
+      "pass_C2_knee": 216,
+      "pass_C3_foot": 162,
+      "feasible_nodes": 79,
+      "max_margin_g1": 0.19999999999999996,
+      "max_margin_g2_deg": 10.0,
+      "max_margin_g3_up": 3.1847787923669824,
+      "max_margin_g3_down": 3.211231594936754,
+      "min_foot_height": -1.4225737593806378,
+      "max_foot_height": 4.503997601762419,
+      "cell_volume_rad5_grid": 0.0004919297916430061,
+      "feasible_volume_rad5_grid": 0.03886245353979748
+    },
+    "B_内扣深蹲": {
+      "total_nodes": 576,
+      "axis_nodes": {
+        "alpha": 3,
+        "beta": 3,
+        "gamma": 4,
+        "delta": 2,
+        "eps": 4,
+        "h": 2
+      },
+      "pass_C1_pelvis": 576,
+      "pass_C2_knee": 0,
+      "pass_C3_foot": 34,
+      "feasible_nodes": 0,
+      "max_margin_g1": 0.1499999999999999,
+      "max_margin_g2_deg": -2.0,
+      "max_margin_g3_up": 1.518109298405213,
+      "max_margin_g3_down": 6.609897003529114,
+      "min_foot_height": -0.5674479116555868,
+      "max_foot_height": 7.760408278321592,
+      "cell_volume_rad5_grid": 0.0004919297916430061,
+      "feasible_volume_rad5_grid": 0.0
+    },
+    "C_低位团身": {
+      "total_nodes": 432,
+      "axis_nodes": {
+        "alpha": 3,
+        "beta": 3,
+        "gamma": 3,
+        "delta": 2,
+        "eps": 4,
+        "h": 2
+      },
+      "pass_C1_pelvis": 0,
+      "pass_C2_knee": 216,
+      "pass_C3_foot": 0,
+      "feasible_nodes": 0,
+      "max_margin_g1": -0.020000000000000018,
+      "max_margin_g2_deg": 10.0,
+      "max_margin_g3_up": -2.346770375069921,
+      "max_margin_g3_down": 8.848822947861754,
+      "min_foot_height": 3.256525959712183,
+      "max_foot_height": 9.165679397509573,
+      "cell_volume_rad5_grid": 0.0004919297916430061,
+      "feasible_volume_rad5_grid": 0.0
+    }
+  },
+  "fine_10deg": {
+    "A_浅蹲": {
+      "total_nodes": 2304,
+      "axis_nodes": {
+        "alpha": 4,
+        "beta": 4,
+        "gamma": 6,
+        "delta": 3,
+        "eps": 4,
+        "h": 2
+      },
+      "pass_C1_pelvis": 2304,
+      "pass_C2_knee": 1536,
+      "pass_C3_foot": 830,
+      "feasible_nodes": 551,
+      "max_margin_g1": 0.19999999999999996,
+      "max_margin_g2_deg": 10.0,
+      "max_margin_g3_up": 3.1194119853062388,
+      "max_margin_g3_down": 3.211231594936754,
+      "min_foot_height": -1.4409735007213391,
+      "max_foot_height": 4.503997601762419,
+      "cell_volume_rad5_grid": 4.858565843387717e-05,
+      "feasible_volume_rad5_grid": 0.02677069779706632
+    },
+    "B_内扣深蹲": {
+      "total_nodes": 1200,
+      "axis_nodes": {
+        "alpha": 3,
+        "beta": 4,
+        "gamma": 5,
+        "delta": 2,
+        "eps": 5,
+        "h": 2
+      },
+      "pass_C1_pelvis": 1200,
+      "pass_C2_knee": 0,
+      "pass_C3_foot": 77,
+      "feasible_nodes": 0,
+      "max_margin_g1": 0.1499999999999999,
+      "max_margin_g2_deg": -2.0,
+      "max_margin_g3_up": 1.518109298405213,
+      "max_margin_g3_down": 6.609897003529114,
+      "min_foot_height": -0.5674479116555868,
+      "max_foot_height": 7.760408278321592,
+      "cell_volume_rad5_grid": 4.858565843387717e-05,
+      "feasible_volume_rad5_grid": 0.0
+    },
+    "C_低位团身": {
+      "total_nodes": 1440,
+      "axis_nodes": {
+        "alpha": 3,
+        "beta": 4,
+        "gamma": 4,
+        "delta": 3,
+        "eps": 5,
+        "h": 2
+      },
+      "pass_C1_pelvis": 0,
+      "pass_C2_knee": 960,
+      "pass_C3_foot": 0,
+      "feasible_nodes": 0,
+      "max_margin_g1": -0.020000000000000018,
+      "max_margin_g2_deg": 10.0,
+      "max_margin_g3_up": -2.347377120825411,
+      "max_margin_g3_down": 8.795508856700218,
+      "min_foot_height": 3.256525959712183,
+      "max_foot_height": 9.173004733125719,
+      "cell_volume_rad5_grid": 4.858565843387717e-05,
+      "feasible_volume_rad5_grid": 0.0
+    }
+  },
+  "refine_7p5deg": {
+    "A_浅蹲": {
+      "total_nodes": 5250,
+      "axis_nodes": {
+        "alpha": 5,
+        "beta": 5,
+        "gamma": 7,
+        "delta": 3,
+        "eps": 5,
+        "h": 2
+      },
+      "pass_C1_pelvis": 5250,
+      "pass_C2_knee": 3500,
+      "pass_C3_foot": 1986,
+      "feasible_nodes": 1326,
+      "max_margin_g1": 0.19999999999999996,
+      "max_margin_g2_deg": 10.0,
+      "max_margin_g3_up": 3.1961928863274314,
+      "max_margin_g3_down": 3.211231594936754,
+      "min_foot_height": -1.4487443041077956,
+      "max_foot_height": 4.503997601762419,
+      "cell_volume_rad5_grid": 9.608003743027464e-06,
+      "feasible_volume_rad5_grid": 0.012740212963254418
+    },
+    "B_内扣深蹲": {
+      "total_nodes": 5040,
+      "axis_nodes": {
+        "alpha": 4,
+        "beta": 5,
+        "gamma": 7,
+        "delta": 3,
+        "eps": 6,
+        "h": 2
+      },
+      "pass_C1_pelvis": 5040,
+      "pass_C2_knee": 0,
+      "pass_C3_foot": 257,
+      "feasible_nodes": 0,
+      "max_margin_g1": 0.1499999999999999,
+      "max_margin_g2_deg": -2.0,
+      "max_margin_g3_up": 1.518109298405213,
+      "max_margin_g3_down": 6.609897003529114,
+      "min_foot_height": -0.5674479116555868,
+      "max_foot_height": 7.760408278321592,
+      "cell_volume_rad5_grid": 9.608003743027464e-06,
+      "feasible_volume_rad5_grid": 0.0
+    },
+    "C_低位团身": {
+      "total_nodes": 4200,
+      "axis_nodes": {
+        "alpha": 4,
+        "beta": 5,
+        "gamma": 5,
+        "delta": 3,
+        "eps": 7,
+        "h": 2
+      },
+      "pass_C1_pelvis": 0,
+      "pass_C2_knee": 2800,
+      "pass_C3_foot": 0,
+      "feasible_nodes": 0,
+      "max_margin_g1": -0.020000000000000018,
+      "max_margin_g2_deg": 10.0,
+      "max_margin_g3_up": -2.346622026457049,
+      "max_margin_g3_down": 8.854995404817224,
+      "min_foot_height": 3.256525959712183,
+      "max_foot_height": 9.172073166453016,
+      "cell_volume_rad5_grid": 9.608003743027464e-06,
+      "feasible_volume_rad5_grid": 0.0
+    }
+  },
+  "witness_A": {
+    "q": {
+      "alpha": 15.0,
+      "beta": 0.0,
+      "gamma": 30.0,
+      "delta": 10.0,
+      "eps": -15.0,
+      "h": 1.0
+    },
+    "heel_z": 0.8208271389507906,
+    "toe_z": 1.1726817129654974,
+    "margin_g1": 0.19999999999999996,
+    "margin_g2_deg": 10.0,
+    "margin_g3_up": 0.8273182870345026,
+    "margin_g3_down": 0.8208271389507906
+  }
+}
