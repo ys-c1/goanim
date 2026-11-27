@@ -9,8 +9,10 @@
 - `internal/blend/` 位姿加权混合，权重不归一会报错
 - `internal/ik/` 两骨解析 IK，超出可达范围报错
 - `cmd/goanim/` 命令行，`sample` 子命令导出某时刻的骨骼四元数
+- `cmd/framedrop/` 丢帧实验，验证单调区间跳帧不变性与安全丢帧数（见 `docs/frame-drop.md`）
 
 ```
 make test
 go run ./cmd/goanim sample --t 0.5 --bones 4
+go run ./cmd/framedrop
 ```
