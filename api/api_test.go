@@ -64,3 +64,29 @@ func TestIKReach(t *testing.T) {
 		t.Fatalf("可达范围应成功: %v", err)
 	}
 }
+
+func TestReachIntervalAgreesWithIK(t *testing.T) {
+	seg := Segment{A: Vec2{X: 2.5, Y: 1.25}, B: Vec2{X: 1.5, Y: 0.75}}
+	dMin, dMax := seg.Distances()
+	lo, hi, ok := ReachInterval(2, dMin, dMax)
+	if !ok {
+		t.Fatal("线段轨迹在 a=2 时应有解")
+	}
+	for _, b := range []float64{lo, (lo + hi) / 2, hi} {
+		pts, err := ScanPath(seg, 2, b, 64)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, s := range pts {
+			if _, err := IKSolve(2, b, s.R); err != nil {
+				t.Fatalf("区间内 b=%v 点 %v 应可达: %v", b, s.P, err)
+			}
+		}
+	}
+}
+
+func TestReachAnnulusRejectsBadBone(t *testing.T) {
+	if _, _, err := Annulus(-1, 1); err == nil {
+		t.Fatal("负骨长应报错")
+	}
+}
