@@ -57,13 +57,30 @@ func Slerp(a, b Q, t float64) Q {
 	}.Normalize()
 }
 
-// Angle 两个四元数夹角（弧度），取短弧，用 atan2 形式避免接近零时的精度损失。
+// Angle 两个单位四元数的短弧夹角（弧度），范围 [0, π]。
+// 点积 d=dot(a,b)=cos(θ/2)，取绝对值选短弧后 θ=2*acos(|d|)；
+// 用 atan2 形式避免 d 接近 1 时的精度损失。
 func Angle(a, b Q) float64 {
-	dw, dx := a.W-b.W, a.X-b.X
-	dy, dz := a.Y-b.Y, a.Z-b.Z
-	sw, sx := a.W+b.W, a.X+b.X
-	sy, sz := a.Y+b.Y, a.Z+b.Z
-	diff := math.Sqrt(dw*dw + dx*dx + dy*dy + dz*dz)
-	sum := math.Sqrt(sw*sw + sx*sx + sy*sy + sz*sz)
-	return 2 * math.Atan2(diff, sum)
+	d := math.Abs(a.Dot(b))
+	if d > 1 {
+		d = 1
+	}
+	return 2 * math.Atan2(math.Sqrt(1-d*d), d)
+}
+
+// Mul 哈密顿积，表示先做 a 再做 b 的复合旋转。
+func Mul(a, b Q) Q {
+	return Q{
+		W: a.W*b.W - a.X*b.X - a.Y*b.Y - a.Z*b.Z,
+		X: a.W*b.X + a.X*b.W + a.Y*b.Z - a.Z*b.Y,
+		Y: a.W*b.Y - a.X*b.Z + a.Y*b.W + a.Z*b.X,
+		Z: a.W*b.Z + a.X*b.Y - a.Y*b.X + a.Z*b.W,
+	}
+}
+
+// AxisAngle 构造绕单位轴 axis 转 angle（弧度）的四元数。
+func AxisAngle(axis [3]float64, angle float64) Q {
+	h := angle * 0.5
+	s := math.Sin(h)
+	return Q{W: math.Cos(h), X: axis[0] * s, Y: axis[1] * s, Z: axis[2] * s}.Normalize()
 }

@@ -1,0 +1,86 @@
+{
+  "target_hit_rate": 0.8,
+  "reference": {
+    "group": "slow",
+    "size": 1000,
+    "threshold_deg": 13.361412855
+  },
+  "slow": {
+    "1000": {
+      "frames": 23999,
+      "mean_deg": 11.019755341725864,
+      "p50_deg": 11.339408349,
+      "p80_deg": 13.3608480312,
+      "p80_threshold_deg": 13.361412855,
+      "p95_deg": 15.275927220199996,
+      "max_deg": 17.166072803,
+      "ecdf_max_abs_err": 0.0,
+      "hit_rate_unified_threshold": 0.8000333347222801,
+      "meets_target": true
+    },
+    "4000": {
+      "frames": 23999,
+      "mean_deg": 12.701717050534022,
+      "p50_deg": 14.435006308,
+      "p80_deg": 17.545633297200002,
+      "p80_threshold_deg": 17.545823691,
+      "p95_deg": 20.1647334714,
+      "max_deg": 21.993518053,
+      "ecdf_max_abs_err": 0.0,
+      "hit_rate_unified_threshold": 0.41030876286511936,
+      "meets_target": false
+    }
+  },
+  "mid": {
+    "1000": {
+      "frames": 23999,
+      "mean_deg": 12.613595313309972,
+      "p50_deg": 13.08733929,
+      "p80_deg": 15.0626872586,
+      "p80_threshold_deg": 15.063024722,
+      "p95_deg": 16.865159554899996,
+      "max_deg": 20.241144345,
+      "ecdf_max_abs_err": 0.0,
+      "hit_rate_unified_threshold": 0.5524813533897246,
+      "meets_target": false
+    },
+    "4000": {
+      "frames": 23999,
+      "mean_deg": 43.73681259742576,
+      "p50_deg": 51.607022096,
+      "p80_deg": 54.768936484,
+      "p80_threshold_deg": 54.769208134,
+      "p95_deg": 57.8216526721,
+      "max_deg": 61.665679852,
+      "ecdf_max_abs_err": 0.0,
+      "hit_rate_unified_threshold": 0.1666319429976249,
+      "meets_target": false
+    }
+  },
+  "fast": {
+    "1000": {
+      "frames": 23999,
+      "mean_deg": 29.908542762657653,
+      "p50_deg": 30.728270483,
+      "p80_deg": 35.858345179,
+      "p80_threshold_deg": 35.858428324,
+      "p95_deg": 39.2668878147,
+      "max_deg": 42.041559296,
+      "ecdf_max_abs_err": 0.0,
+      "hit_rate_unified_threshold": 0.04162673444726864,
+      "meets_target": false
+    },
+    "4000": {
+      "frames": 23999,
+      "mean_deg": 103.6178079786699,
+      "p50_deg": 123.74914807,
+      "p80_deg": 125.9776655474,
+      "p80_threshold_deg": 125.977737596,
+      "p95_deg": 128.4685869866,
+      "max_deg": 130.517042914,
+      "ecdf_max_abs_err": 0.0,
+      "hit_rate_unified_threshold": 0.1666319429976249,
+      "meets_target": false
+    }
+  }
+}

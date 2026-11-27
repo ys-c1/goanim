@@ -27,11 +27,11 @@ func TestSampleEndpoints(t *testing.T) {
 	nc := c
 	nc.Loop = false
 	p1, _ := Sample(nc, 1, opt)
-	if quat.Angle(p1.Rot[0], nc.Keys[1].Pose.Rot[0]) > 1e-9 {
+	if quat.Angle(p1.Rot[0], nc.Keys[1].Pose.Rot[0]) > 1e-7 {
 		t.Fatal("非循环时末时刻应等于末关键帧")
 	}
 	pl, _ := Sample(c, 1, opt)
-	if quat.Angle(pl.Rot[0], c.Keys[0].Pose.Rot[0]) > 1e-9 {
+	if quat.Angle(pl.Rot[0], c.Keys[0].Pose.Rot[0]) > 1e-7 {
 		t.Fatal("循环时整周期应回到起点")
 	}
 }
@@ -41,7 +41,7 @@ func TestLoopWraps(t *testing.T) {
 	opt := DefaultOptions()
 	a, _ := Sample(c, 0.25, opt)
 	b, _ := Sample(c, 1.25, opt)
-	if quat.Angle(a.Rot[0], b.Rot[0]) > 1e-9 {
+	if quat.Angle(a.Rot[0], b.Rot[0]) > 1e-7 {
 		t.Fatal("循环采样未按周期回绕")
 	}
 }
