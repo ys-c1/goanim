@@ -32,3 +32,14 @@ func TestAngleSymmetric(t *testing.T) {
 		t.Fatal("夹角不对称")
 	}
 }
+
+func TestAngleMagnitude(t *testing.T) {
+	// 单位四元数绕 y 轴转 theta，则与单位四元数的夹角应为 theta。
+	for _, deg := range []float64{1, 30, 90, 179} {
+		theta := deg * math.Pi / 180
+		q := Q{W: math.Cos(theta / 2), Y: math.Sin(theta / 2)}
+		if got := Angle(Identity(), q); math.Abs(got-theta) > 1e-12 {
+			t.Fatalf("夹角量值错误 deg=%v got=%.12f want=%.12f", deg, got, theta)
+		}
+	}
+}

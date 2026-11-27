@@ -65,5 +65,5 @@ func Angle(a, b Q) float64 {
 	sy, sz := a.Y+b.Y, a.Z+b.Z
 	diff := math.Sqrt(dw*dw + dx*dx + dy*dy + dz*dz)
 	sum := math.Sqrt(sw*sw + sx*sx + sy*sy + sz*sz)
-	return 2 * math.Atan2(diff, sum)
+	return 4 * math.Atan2(diff, sum)
 }
