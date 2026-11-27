@@ -23,6 +23,16 @@ func (q Q) Normalize() Q {
 // Neg 取反，用于选短弧。
 func (q Q) Neg() Q { return Q{-q.W, -q.X, -q.Y, -q.Z} }
 
+// Mul 哈密顿积，复合旋转：a.Mul(b) 表示先 b 后 a。
+func (a Q) Mul(b Q) Q {
+	return Q{
+		W: a.W*b.W - a.X*b.X - a.Y*b.Y - a.Z*b.Z,
+		X: a.W*b.X + a.X*b.W + a.Y*b.Z - a.Z*b.Y,
+		Y: a.W*b.Y - a.X*b.Z + a.Y*b.W + a.Z*b.X,
+		Z: a.W*b.Z + a.X*b.Y - a.Y*b.X + a.Z*b.W,
+	}
+}
+
 // Dot 点积。
 func (a Q) Dot(b Q) float64 { return a.W*b.W + a.X*b.X + a.Y*b.Y + a.Z*b.Z }
 
@@ -66,4 +76,24 @@ func Angle(a, b Q) float64 {
 	diff := math.Sqrt(dw*dw + dx*dx + dy*dy + dz*dz)
 	sum := math.Sqrt(sw*sw + sx*sx + sy*sy + sz*sz)
 	return 2 * math.Atan2(diff, sum)
+}
+
+// Rotate 用单位四元数旋转向量 v，采用展开式 v' = v + 2w×(u×v) + 2u×(u×v)。
+func (q Q) Rotate(v [3]float64) [3]float64 {
+	u := [3]float64{q.X, q.Y, q.Z}
+	uv := cross(u, v)
+	uuv := cross(u, uv)
+	return [3]float64{
+		v[0] + 2*(q.W*uv[0]+uuv[0]),
+		v[1] + 2*(q.W*uv[1]+uuv[1]),
+		v[2] + 2*(q.W*uv[2]+uuv[2]),
+	}
+}
+
+func cross(a, b [3]float64) [3]float64 {
+	return [3]float64{
+		a[1]*b[2] - a[2]*b[1],
+		a[2]*b[0] - a[0]*b[2],
+		a[0]*b[1] - a[1]*b[0],
+	}
 }
