@@ -9,8 +9,11 @@
 - `internal/blend/` 位姿加权混合，权重不归一会报错
 - `internal/ik/` 两骨解析 IK，超出可达范围报错
 - `cmd/goanim/` 命令行，`sample` 子命令导出某时刻的骨骼四元数
+- `cmd/fkerr/` 求值顺序实验：骨骼链矩阵连乘 vs 逐个应用的末端位置差
+- `docs/fk-roundoff.md` 两种求值顺序的实数域等价性与舍入误差界证明
 
 ```
 make test
 go run ./cmd/goanim sample --t 0.5 --bones 4
+go run ./cmd/fkerr --trials 20000
 ```
