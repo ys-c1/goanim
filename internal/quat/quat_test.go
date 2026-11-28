@@ -25,6 +25,14 @@ func TestSlerpEndpoints(t *testing.T) {
 	}
 }
 
+func TestAngleAbsolute(t *testing.T) {
+	// 绕 X 轴 90° 的旋转与单位姿态的夹角应为 π/2。
+	b := Q{W: math.Cos(math.Pi / 4), X: math.Sin(math.Pi / 4)}
+	if got := Angle(b, Identity()); math.Abs(got-math.Pi/2) > 1e-12 {
+		t.Fatalf("夹角绝对值错误: got %v, want %v", got, math.Pi/2)
+	}
+}
+
 func TestAngleSymmetric(t *testing.T) {
 	a := Q{W: 1}.Normalize()
 	b := Q{W: 1, Y: 0.5}.Normalize()

@@ -57,7 +57,8 @@ func Slerp(a, b Q, t float64) Q {
 	}.Normalize()
 }
 
-// Angle 两个四元数夹角（弧度），取短弧，用 atan2 形式避免接近零时的精度损失。
+// Angle 两个姿态的旋转夹角（弧度），取短弧，用 atan2 形式避免接近零时的精度损失。
+// 注意是旋转角 2·acos(|dot|)，不是四元数四维向量夹角。
 func Angle(a, b Q) float64 {
 	dw, dx := a.W-b.W, a.X-b.X
 	dy, dz := a.Y-b.Y, a.Z-b.Z
@@ -65,5 +66,5 @@ func Angle(a, b Q) float64 {
 	sy, sz := a.Y+b.Y, a.Z+b.Z
 	diff := math.Sqrt(dw*dw + dx*dx + dy*dy + dz*dz)
 	sum := math.Sqrt(sw*sw + sx*sx + sy*sy + sz*sz)
-	return 2 * math.Atan2(diff, sum)
+	return 4 * math.Atan2(diff, sum)
 }
